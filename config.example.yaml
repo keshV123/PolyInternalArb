@@ -1,0 +1,25 @@
+# Copy to config.yaml and tune. config.yaml is gitignored.
+poll_interval_seconds: 60
+
+# Stage-1 shortlist: only pull live books for a board if its gamma-side Σ(YES asks)
+# is below this. 0.99 = "looks like it might be under $1.00, worth verifying live".
+shortlist_max_sum_yes: 0.99
+
+# Log a board only if the live, after-buffer back-the-field edge >= this ($ per set).
+# 0.005 = half a cent; below that is noise.
+min_edge: 0.005
+
+# Polymarket CLOB is gasless per-trade (off-chain signed orders), so keep this
+# near 0. Raise it if you want to stress-test against hypothetical costs.
+fee_buffer: 0.0
+
+# Ignore boards below this event liquidity ($). Filters out illiquid junk whose
+# "asks" are placeholders pinned near $1.
+min_liquidity: 5000
+
+endpoints:
+  gamma: "https://gamma-api.polymarket.com"
+  clob: "https://clob.polymarket.com"
+
+output:
+  jsonl_path: "data/opportunities.jsonl"
